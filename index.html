@@ -65,9 +65,26 @@
   </section>
 
   <section>
+    <h2>Bize yaz</h2>
+    <p>Hata, soru önerisi ya da gizlilikle ilgili sorun için formu doldur. "Gönder"e basınca e-posta uygulaman açılır; mesaj doğrudan bize gelir. Bu sayfa girdiğin bilgiyi kaydetmez.</p>
+    <form id="f" style="display:grid;gap:10px;margin-top:10px">
+      <select id="k" style="padding:10px;border:2.5px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit">
+        <option>Hata bildirimi</option><option>Soru önerisi</option><option>Gizlilik / veri talebi</option><option>Diğer</option>
+      </select>
+      <textarea id="m" rows="5" placeholder="Mesajın..." required style="padding:10px;border:2.5px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit"></textarea>
+      <button type="submit" style="padding:12px;border:2.5px solid var(--ink);border-radius:10px;background:var(--sun);color:#1C1A16;font:inherit;font-weight:800;box-shadow:4px 4px 0 var(--ink);cursor:pointer">GÖNDER</button>
+    </form>
+  </section>
+
+  <section>
     <h2>İletişim</h2>
     <p>Sorularınız için: <a href="mailto:kimrezilolmakister@gmail.com">kimrezilolmakister@gmail.com</a></p>
   </section>
 </main>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
+var k=document.getElementById('k').value,m=document.getElementById('m').value;
+location.href='mailto:kimrezilolmakister@gmail.com?subject='+encodeURIComponent('[Kim Rezil Olmak İster?] '+k)+'&body='+encodeURIComponent(m);});
+</script>
 </body>
 </html>
